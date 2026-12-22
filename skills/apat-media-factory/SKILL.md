@@ -23,7 +23,7 @@ If the person already said what they want, route straight away. Otherwise ask (A
 | A gesture the characters do not have, or a pose that looks wrong | `apat-new-pose` |
 | Send approved clips to the team | `apat-deliver` |
 
-Load the chosen skill with the Skill tool and follow it. Pass on what the person already told you so they do not repeat it.
+If the person is unsure or asks how something works, use `apat-media-help`. Load the chosen skill with the Skill tool and follow it. Pass on what the person already told you so they do not repeat it.
 
 ## 3. Something else
 Media work that no skill covers (a new background, a prop, the team manual, the guide pages): do it under the same rules: show new pictures before using them, ask before anything goes out, commit when done. If a kind of job keeps coming back, suggest adding a skill for it to the apat-media pack.

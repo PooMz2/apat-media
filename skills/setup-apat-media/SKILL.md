@@ -34,4 +34,4 @@ A failed share or Codex check does not block setup: say which skills are limited
 Fill the template: `{{HOME_DIR}}` the project folder, `{{SHARE_DIR}}` the share's `APAT_สื่อ` path (or `not connected`), `{{DATE}}` today's local date. Overwrite `~/.claude/rules/apat-media.md` with the result.
 
 ## 4. Report
-A short table of the checks (ผ่าน / ไม่ผ่าน and the fix), then: "ตั้งค่าเสร็จแล้ว เปิด session ใหม่ แล้วพิมพ์ /apat-media-factory เพื่อเริ่มงาน". Summarise the usage rules in 5 lines (start from the factory, stop at checkpoints, ask before sending out, a person judges sound, invent no facts).
+A short table of the checks (ผ่าน / ไม่ผ่าน and the fix), then: "ตั้งค่าเสร็จแล้ว เปิด session ใหม่ แล้วพิมพ์ /apat-media-factory เพื่อเริ่มงาน ถ้าสงสัยอะไร พิมพ์ /apat-media-help". Summarise the usage rules in 5 lines (start from the factory, stop at checkpoints, ask before sending out, a person judges sound, invent no facts).
