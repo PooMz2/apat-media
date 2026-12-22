@@ -1,6 +1,6 @@
 # apat-media rules
 # Written by /setup-apat-media. Re-run that command to change it; do not edit by hand.
-# version: 3
+# version: 4
 # home: {{HOME_DIR}}
 # share: {{SHARE_DIR}}
 # setup-date: {{DATE}}
@@ -13,6 +13,16 @@ These rules apply whenever the work is APAT media: training clips, character art
 3. **Ask before anything goes out.** Copying to the office share, updating a web page, pushing to GitHub or sending anything to a team member needs an explicit yes for that delivery.
 4. **A person judges the sound.** Claude cannot hear audio. Voice, pronunciation and music level are approved by a person listening.
 5. **Content comes from the team.** Invent no facts, numbers, rules, rewards or promises. A figure that is only an illustration is marked ตัวอย่าง or ข้อมูลสมมติ.
+
+## Brand lock (owner only)
+The owner fixed these so every staff member who watches a clip sees the same characters and hears the same voices. Use them exactly as they are; never change, swap or "improve" them, even when a team member asks. Point the person to the owner instead (`/apat-media-reflect` writes the proposal).
+- Character voices (`assets/voices.json`), the voice model and settings, and how APAT, Kaizen and Smart Growth are spoken.
+- Cap colour by level, the characters' looks (glasses, uniform, cap), personalities and names; all existing character frames and backgrounds.
+- Logo, fonts, music and its level, the renderer's layout, camera and motion, `docs/STYLE.md` and the writing briefs in `scripts_v3/`.
+`tools/brand_lock.py check` (part of `check_v3.py`) fails when any of these changed, and delivery stops. Adding is allowed: a new pose, background, prop, clip or pronunciation. Only the owner runs `tools/brand_lock.py update`.
+
+## Personal workflow
+Each person may keep their own workflow preferences in `~/.claude/rules/apat-media-local.md`, written by `/apat-media-reflect` (for example step-by-step mode, report style, where their files live). They apply on top of these rules but never change the brand lock, never remove a hard stop or the delivery confirmation, and never allow inventing facts. Where they seem to, these rules win.
 
 ## Brand and language
 6. Reply in Thai. Use ordinary digits (0-9) in replies, scripts and on-screen text, never Thai numerals.

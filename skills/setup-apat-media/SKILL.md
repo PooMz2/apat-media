@@ -34,12 +34,14 @@ Run from the project folder; record pass or fail. Never print a key's value.
 | ElevenLabs key | `grep -c '^ELEVENLABS' .env` is at least 1 | the person adds `ELEVENLABS_API_KEY=...` to `.env` themselves, never in chat |
 | Codex images | `codex login status < /dev/null` | install the Codex CLI (`npm i -g @openai/codex`), then the person runs `! codex login` |
 | Office share | Linux: `ls "/run/user/$(id -u)/gvfs/smb-share:server=192.168.0.6,share=activity/APAT_สื่อ"`, if missing try `gio mount smb://192.168.0.6/activity < /dev/null` once. Windows: `ls "//192.168.0.6/activity/APAT_สื่อ"` | be on the office network; on Windows open `\\192.168.0.6\activity` in Explorer once and sign in |
+| Character voices | `tools/py tools/voices_check.py` (free, reads only) | a cloned voice lives in one account: use the company ElevenLabs key, or ask the owner to share the voice |
+| Brand lock | `tools/py tools/brand_lock.py check` | a locked file changed on this machine: `git checkout` it, or ask the owner |
 | Art and rules | `tools/py tools/check_v3.py` | read its failures |
 
 No share, no Codex or no ElevenLabs key does not block setup: say which skills are limited (no share: delivery is local only; no Codex: no new art; no key: no new voice, though the 5 approved clips can still be re-rendered from the voice tracks in the kit).
 
 ## 3. Write the rule file
-Fill the template: `{{HOME_DIR}}` the project folder as an absolute path in the form bash uses (for example `/c/Users/<name>/Documents/KAIZEN` on Windows), `{{SHARE_DIR}}` the `APAT_สื่อ` path that worked (or `not connected`), `{{DATE}}` today's local date. Overwrite `~/.claude/rules/apat-media.md`.
+Fill the template: `{{HOME_DIR}}` the project folder as an absolute path in the form bash uses (for example `/c/Users/<name>/Documents/KAIZEN` on Windows), `{{SHARE_DIR}}` the `APAT_สื่อ` path that worked (or `not connected`), `{{DATE}}` today's local date. Overwrite `~/.claude/rules/apat-media.md`. Never touch `~/.claude/rules/apat-media-local.md` (the person's own workflow from `/apat-media-reflect`).
 
 ## 4. Report
 A short table of the checks (ผ่าน / ไม่ผ่าน and the fix) and which system this is, then: "ตั้งค่าเสร็จแล้ว เปิด session ใหม่ในโฟลเดอร์โปรเจกต์ แล้วพิมพ์ /apat-media-factory เพื่อเริ่มงาน ถ้าสงสัยอะไร พิมพ์ /apat-media-help". Summarise the usage rules in 5 lines (start from the factory, stop at checkpoints, ask before sending out, a person judges sound, invent no facts) and point to `docs/STYLE.md` for the clip style.

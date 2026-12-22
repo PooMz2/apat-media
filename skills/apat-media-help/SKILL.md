@@ -20,6 +20,7 @@ Show this menu, then ask what they want to do:
 | `/apat-edit-clip` | something wrong in a clip, by minute and second |
 | `/apat-new-pose` | a gesture the characters do not have, or one that looks wrong |
 | `/apat-deliver` | approved clips out to V3, V3-LINE, the office share and the web page |
+| `/apat-media-reflect` | adapt the workflow to how you work (personal rules); cannot change voices, cap colours, characters or other locked brand choices |
 | `/apat-media-help` | this help |
 
 Also say whether setup has been run on this machine: the rule file exists or not, and its `# version:` against `skills/setup-apat-media/RULES.md`.
@@ -50,6 +51,7 @@ Also say whether setup has been run on this machine: the rule file exists or not
 | Voice fails | ElevenLabs key missing in `.env` or credit used up; the person adds the key themselves, never in chat |
 | Work stopped halfway (power, closed window) | open a new session in the project folder and type "ทำต่อ": renders and recordings skip finished parts |
 | Still sees the old clip | some destination was not refreshed: `/apat-deliver` refreshes all four |
+| Wants to change a voice, cap colour, character or the style | locked by the owner so every clip looks and sounds the same; `/apat-media-reflect` writes a proposal to send to the owner |
 | Wants to change a rule | edit `skills/setup-apat-media/RULES.md` in the pack, raise its `# version:`, commit and push; every machine then reruns `/setup-apat-media` |
 
 If the question is not covered, say so plainly, answer from the files you read, and suggest adding it to this help.
