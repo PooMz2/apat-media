@@ -20,7 +20,7 @@
 ทำครั้งเดียวต่อเครื่อง:
 
 ```bash
-git clone https://github.com/<owner>/apat-media.git ~/Documents/apat-media
+git clone https://github.com/PooMz2/apat-media.git ~/Documents/apat-media
 cd ~/Documents/apat-media && ./install.sh
 ```
 
@@ -29,7 +29,7 @@ cd ~/Documents/apat-media && ./install.sh
 - **อัปเดตชุดคำสั่ง:** `cd ~/Documents/apat-media && git pull` แล้วพิมพ์ `/setup-apat-media` อีกครั้ง
 - **ลบออก:** `./install.sh --uninstall` แล้วลบไฟล์ `~/.claude/rules/apat-media.md`
 
-ถ้าจะติดตั้งเป็น plugin แทน ให้พิมพ์ `/plugin marketplace add <owner>/apat-media` แล้วตามด้วย `/plugin install apat-media@apat-media` แบบนี้ทุกคำสั่งจะมีคำว่า `apat-media:` นำหน้า เช่น `/apat-media:setup-apat-media`
+ถ้าจะติดตั้งเป็น plugin แทน ให้พิมพ์ `/plugin marketplace add PooMz2/apat-media` แล้วตามด้วย `/plugin install apat-media@apat-media` แบบนี้ทุกคำสั่งจะมีคำว่า `apat-media:` นำหน้า เช่น `/apat-media:setup-apat-media`
 
 ## กฎการใช้งาน
 
