@@ -33,3 +33,6 @@ Same prompt, references [character base, Non's new sheet] so arm timing matches.
 - Run `tools/py tools/check_v3.py`, then commit.
 
 **GATE:** ask the person to approve the pose from the test clip. A new pose appears in a clip only when a script line names it with `"action"`, so approved clips do not change.
+
+## Share with other machines
+After approval, offer to update the studio kit so every machine gets the new work: `bash tools/publish_studio.sh`, then push `~/Documents/apat-media-studio` (ask first: it goes to GitHub). Only the main clip machine, which holds the original files, does this; on other machines, commit and tell the main machine's owner instead.

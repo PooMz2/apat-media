@@ -49,3 +49,6 @@ Look at stills of it yourself first (take frames from the file with `npx remotio
 - Commit (`git add` the script, timeline, stage, Root.tsx, registry, new art; not video).
 
 **GATE 3:** ask them to watch the whole clip and list any fix by minute and second. Fixes go through the `apat-edit-clip` skill. Delivery goes through `apat-deliver` and needs their go.
+
+## Share with other machines
+After approval, offer to update the studio kit so every machine gets the new work: `bash tools/publish_studio.sh`, then push `~/Documents/apat-media-studio` (ask first: it goes to GitHub). Only the main clip machine, which holds the original files, does this; on other machines, commit and tell the main machine's owner instead.
