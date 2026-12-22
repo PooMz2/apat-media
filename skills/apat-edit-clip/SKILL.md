@@ -6,7 +6,7 @@ description: Fix something in an existing APAT v3 clip, located by minute and se
 # Fix an existing APAT v3 clip
 
 ## Before you start
-Read `~/.claude/rules/apat-media.md`. If it is missing, stop and ask the person to run `/setup-apat-media`. Work from the folder on its `home` line (all paths below are relative to it) and follow its rules. Commands are bash (Git Bash on Windows); run the project's Python as `tools/py` so it works on Linux and Windows.
+Read `~/.claude/rules/apat-media.md`. If it is missing, stop and ask the person to run `/setup-apat-media`. Work from the folder on its `home` line (all paths below are relative to it) and follow its rules. Commands are bash (Git Bash on Windows); run the project's Python as `tools/py` so it works on Linux and Windows. When `apat-media-factory` runs this skill in auto mode, replace each GATE with the self-check in the factory's table and keep going; called directly, every GATE waits for the person.
 
 Reply in Thai, ordinary digits only. Clip ids and file names are in `assets/clips_v3.json`. Hard rules of `apat-new-clip` apply (no OpenRouter pictures, pronunciation file, cap by level, invent no facts).
 

@@ -6,7 +6,7 @@ description: Draw a new pose (gesture) for the APAT v3 characters non, ton, fa a
 # New pose for the v3 characters
 
 ## Before you start
-Read `~/.claude/rules/apat-media.md`. If it is missing, stop and ask the person to run `/setup-apat-media`. Work from the folder on its `home` line (all paths below are relative to it) and follow its rules. Commands are bash (Git Bash on Windows); run the project's Python as `tools/py` so it works on Linux and Windows.
+Read `~/.claude/rules/apat-media.md`. If it is missing, stop and ask the person to run `/setup-apat-media`. Work from the folder on its `home` line (all paths below are relative to it) and follow its rules. Commands are bash (Git Bash on Windows); run the project's Python as `tools/py` so it works on Linux and Windows. When `apat-media-factory` runs this skill in auto mode, replace each GATE with the self-check in the factory's table and keep going; called directly, every GATE waits for the person.
 
 Reply in Thai, ordinary digits only. Existing poses: explain, explainL, point, think, thumbs, surprise, realize, cheer, hips, wave (plus walk and turn). Check that the wanted gesture is not one of them first.
 

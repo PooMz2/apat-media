@@ -1,6 +1,6 @@
 # apat-media rules
 # Written by /setup-apat-media. Re-run that command to change it; do not edit by hand.
-# version: 2
+# version: 3
 # home: {{HOME_DIR}}
 # share: {{SHARE_DIR}}
 # setup-date: {{DATE}}
@@ -9,7 +9,7 @@ These rules apply whenever the work is APAT media: training clips, character art
 
 ## Usage rules
 1. **Start from the factory.** Media work goes through `/apat-media-factory` or one of its skills (`apat-new-clip`, `apat-edit-clip`, `apat-new-pose`, `apat-deliver`). Work from the `home` folder.
-2. **Stop at every checkpoint.** A skill's GATE waits for a person's answer. Never skip one because the work looks fine. Approval covers only the step it was given for.
+2. **Checkpoints.** The factory runs in auto mode by default: each in-between GATE is replaced by the self-check in the factory's table, never simply skipped. It stops for a person only at its hard stops: a fact only the team has, anything leaving the machine, cost above the plan, or a check still failing after 3 fixes. In step-by-step mode, or when a skill is called directly, every GATE waits for a person. An approval covers only the step it was given for.
 3. **Ask before anything goes out.** Copying to the office share, updating a web page, pushing to GitHub or sending anything to a team member needs an explicit yes for that delivery.
 4. **A person judges the sound.** Claude cannot hear audio. Voice, pronunciation and music level are approved by a person listening.
 5. **Content comes from the team.** Invent no facts, numbers, rules, rewards or promises. A figure that is only an illustration is marked ตัวอย่าง or ข้อมูลสมมติ.

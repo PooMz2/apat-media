@@ -15,7 +15,7 @@ Show this menu, then ask what they want to do:
 | Type | When |
 |---|---|
 | `/setup-apat-media` | first time on a machine, after an update, or when told the rules are out of date |
-| `/apat-media-factory` | start of every work session: status of all clips, then the right command |
+| `/apat-media-factory` | start of every work session. One request and it runs the whole job automatically, asking only for missing facts, extra cost, and before anything is sent out. Add "ทีละขั้น" to approve each stage |
 | `/apat-new-clip` | new content, new clip |
 | `/apat-edit-clip` | something wrong in a clip, by minute and second |
 | `/apat-new-pose` | a gesture the characters do not have, or one that looks wrong |

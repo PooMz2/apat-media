@@ -6,7 +6,7 @@ description: Run the final checks on APAT v3 clips and send them to every place 
 # Check and deliver APAT v3 clips
 
 ## Before you start
-Read `~/.claude/rules/apat-media.md`. If it is missing, stop and ask the person to run `/setup-apat-media`. Work from the folder on its `home` line (all paths below are relative to it) and follow its rules. Commands are bash (Git Bash on Windows); run the project's Python as `tools/py` so it works on Linux and Windows.
+Read `~/.claude/rules/apat-media.md`. If it is missing, stop and ask the person to run `/setup-apat-media`. Work from the folder on its `home` line (all paths below are relative to it) and follow its rules. Commands are bash (Git Bash on Windows); run the project's Python as `tools/py` so it works on Linux and Windows. The confirmation GATE below applies in every mode, auto included.
 
 Reply in Thai, ordinary digits only. Clip ids and names: `assets/clips_v3.json`.
 

@@ -6,7 +6,7 @@ description: Make a new APAT v3 training clip (vertical 1080x1920 cartoon with T
 # New APAT v3 clip
 
 ## Before you start
-Read `~/.claude/rules/apat-media.md`. If it is missing, stop and ask the person to run `/setup-apat-media`. Work from the folder on its `home` line (all paths below are relative to it) and follow its rules. Commands are bash (Git Bash on Windows); run the project's Python as `tools/py` so it works on Linux and Windows.
+Read `~/.claude/rules/apat-media.md`. If it is missing, stop and ask the person to run `/setup-apat-media`. Work from the folder on its `home` line (all paths below are relative to it) and follow its rules. Commands are bash (Git Bash on Windows); run the project's Python as `tools/py` so it works on Linux and Windows. When `apat-media-factory` runs this skill in auto mode, replace each GATE with the self-check in the factory's table and keep going; called directly, every GATE waits for the person.
 
 The person typing is a team member, not a programmer. Reply in Thai, use ordinary digits (0-9) only, never Thai numerals. Stop at every **GATE** and wait for their answer; never skip one because the work "looks fine".
 
