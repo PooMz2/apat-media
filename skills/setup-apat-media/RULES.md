@@ -20,7 +20,7 @@ The owner fixed these so every staff member who watches a clip sees the same cha
 - Character voices (`assets/voices.json`), the voice model and settings, and how APAT, Kaizen and Smart Growth are spoken.
 - Cap colour by level, the characters' looks (glasses, uniform, cap), personalities and names; all existing character frames and backgrounds.
 - Logo, fonts, music and its level, the renderer's layout, camera and motion, `docs/STYLE.md` and the writing briefs in `scripts_v3/`.
-`tools/brand_lock.py check` (part of `check_v3.py`) fails when any of these changed, and delivery stops. Adding is allowed: a new pose, background, prop, clip or pronunciation. Only the owner runs `tools/brand_lock.py update`.
+`tools/brand_lock.py check` (part of `check_v3.py`) fails when any of these changed, and delivery stops. Adding is allowed: a new character (`/apat-new-character`), background (`/apat-new-background`), pose, 3D model, prop, clip or pronunciation, as long as the existing ones stay untouched. Only the owner runs `tools/brand_lock.py update`.
 
 ## Jobs, 3D and second opinions
 - The factory keeps a job log (`tools/joblog.py`, folder `jobs/`): the plan and every decision made for the person with its evidence. "ทำต่อ" continues from it. Commit it with the work.

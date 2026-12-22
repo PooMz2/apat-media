@@ -1,6 +1,6 @@
 {
   "name": "apat-media",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "APAT media factory: make, fix and deliver APAT v3 cartoon training clips and character poses with Claude Code, with the team's rules and human checkpoints built in.",
   "author": {
     "name": "APAT media team"

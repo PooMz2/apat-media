@@ -1,6 +1,6 @@
 ---
 name: apat-media-factory
-description: The entry point for APAT media work. By default runs the whole job automatically from one request (new clip, fix, new pose, 3D prop, delivery prep) - plans it, does every step, checks its own work in place of the in-between checkpoints, and stops only where a person must decide. Use for /apat-media-factory, "ทำงานสื่อ APAT", "เริ่มงานคลิป", "ทำให้เสร็จเลย", "มีคลิปอะไรบ้าง", or any APAT clip request that does not name a skill. Add "ทีละขั้น" for step-by-step mode with every checkpoint; "ทำต่อ" continues an interrupted or waiting job.
+description: The entry point for APAT media work. By default runs the whole job automatically from one request (new clip, fix, new pose, new character, new background, 3D prop, delivery prep) - plans it, does every step, checks its own work in place of the in-between checkpoints, and stops only where a person must decide. Use for /apat-media-factory, "ทำงานสื่อ APAT", "เริ่มงานคลิป", "ทำให้เสร็จเลย", "มีคลิปอะไรบ้าง", or any APAT clip request that does not name a skill. Add "ทีละขั้น" for step-by-step mode with every checkpoint; "ทำต่อ" continues an interrupted or waiting job.
 ---
 
 # APAT media factory
@@ -28,9 +28,10 @@ A new request while a job is unfinished: ask once whether to continue the old jo
 
 ## 2. Status and plan
 1. **Status:** `tools/py tools/status_v3.py`: every clip's render and delivery state, unfinished jobs, uncommitted changes.
-2. **Plan:** turn the request into a plan of 3 to 7 lines. Name the skill or skills (`apat-new-clip`, `apat-edit-clip`, `apat-new-pose`, `apat-3d`, `apat-deliver`), the outputs, an estimate of time, and the cost:
+2. **Plan:** turn the request into a plan of 3 to 7 lines. Name the skill or skills (`apat-new-clip`, `apat-edit-clip`, `apat-new-pose`, `apat-new-character`, `apat-new-background`, `apat-3d`, `apat-deliver`), the outputs, an estimate of time, and the cost:
    - ElevenLabs: about 3,000 characters per 5 minutes of new voice.
    - Codex: number of new pictures.
+   - New character: about 25 Codex pictures and 1 to 2 hours. New background: 2 pictures.
 3. **Missing facts:** collect everything the job needs from the team in **one** message, then continue:
    - content file
    - audience
@@ -65,6 +66,10 @@ Load each planned skill with the Skill tool and do its steps in order. At every 
 | edit-clip: changed seconds | A still at every changed second, and `check_v3.py --video` passes. |
 | new-pose: pick the look | Choose the option that best fits the request and `docs/STYLE.md`, and note the choice. |
 | new-pose: Non's sheet, test clip | Close-ups of every frame: head faces front and does not move, the gesture reads clearly, mouths are centred, closed eyes are clean, logo and cap colour are right. Redraw a frame that fails, at most 3 times. |
+| new-character 1: who | Name, role, level and office or production come from the team (hard stop if missing). The look is your proposal; log it. |
+| new-character 2 and 4: base, close-ups | The option most unlike the existing four, front-facing, in cast style. Close-ups pass the same frame checks as new-pose. Redraw, at most 3 times. |
+| new-character 3: voice | Never self-checked: a person listens and picks (hard stop). |
+| new-background 1 and 2 | Choose the option whose `preview_bg.sh` still has calm text areas, feet on the floor and matching light, and log why. |
 | 3d: agree the object | Choose 2 to 5 simple shapes that read at a glance, and log the choice. |
 | 3d: preview | Check `tools/preview3d.sh` against the skill's lessons: saturated colour, navy marks, sway only, inside the square. Fix it, at most 3 times. |
 | deliver: confirm | Never self-checked. Always a hard stop. |

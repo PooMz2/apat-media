@@ -19,6 +19,8 @@ Show this menu, then ask what they want to do:
 | `/apat-new-clip` | new content, new clip |
 | `/apat-edit-clip` | something wrong in a clip, by minute and second |
 | `/apat-new-pose` | a gesture the characters do not have, or one that looks wrong |
+| `/apat-new-character` | a new person in the cast (all poses, walk, voice); the existing four stay as they are |
+| `/apat-new-background` | a new location, checked with the cast standing in it |
 | `/apat-3d` | 3D objects (three.js) in a scene, or a new 3D model; characters stay 2D |
 | `/apat-deliver` | approved clips out to V3, V3-LINE, the office share and the web page |
 | `/apat-media-catchup` | back after a break: what is done, what waits for you, which clips need rendering or sending |
@@ -42,6 +44,7 @@ Also say whether setup has been run on this machine: the rule file exists or not
 | Something went wrong | manual chapter 10 "ปัญหาที่พบบ่อย", then the table below |
 | Which clips exist, what is waiting | `tools/py tools/status_v3.py`, or `/apat-media-catchup` |
 | 3D objects, which models exist | `skills/apat-3d/SKILL.md` |
+| Which characters and backgrounds exist | `video/src/v3/characters.json`, `ls video/public/assets/bg/` |
 | What changed in a new version | `CHANGELOG.md` of the pack |
 | Using the pack in Codex or Cursor | `README.md` of the pack, section on other AI tools |
 
