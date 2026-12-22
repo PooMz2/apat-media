@@ -1,0 +1,29 @@
+# apat-media rules
+# Written by /setup-apat-media. Re-run that command to change it; do not edit by hand.
+# version: 1
+# home: {{HOME_DIR}}
+# share: {{SHARE_DIR}}
+# setup-date: {{DATE}}
+
+These rules apply whenever the work is APAT media: training clips, character art, voice-over, the team manual or the guide pages, in the folder named on the `home` line. They do not apply to other projects.
+
+## Usage rules
+1. **Start from the factory.** Media work goes through `/apat-media-factory` or one of its skills (`apat-new-clip`, `apat-edit-clip`, `apat-new-pose`, `apat-deliver`). Work from the `home` folder.
+2. **Stop at every checkpoint.** A skill's GATE waits for a person's answer. Never skip one because the work looks fine. Approval covers only the step it was given for.
+3. **Ask before anything goes out.** Copying to the office share, updating a web page, pushing to GitHub or sending anything to a team member needs an explicit yes for that delivery.
+4. **A person judges the sound.** Claude cannot hear audio. Voice, pronunciation and music level are approved by a person listening.
+5. **Content comes from the team.** Invent no facts, numbers, rules, rewards or promises. A figure that is only an illustration is marked ตัวอย่าง or ข้อมูลสมมติ.
+
+## Brand and language
+6. Reply in Thai. Use ordinary digits (0-9) in replies, scripts and on-screen text, never Thai numerals.
+7. The voice says APAT as "เอ พี เอ ที" and Kaizen as "ไคเซ็น". Add every new name or acronym to `assets/pronounce.json` before recording.
+8. Cap colour follows the character's level (company notice 028/2566): L1 yellow, L2 dark blue, L3 green, L4 sky blue, L5-L6 grey, L7 gold, L8 and above white. May wears no cap. Non and May have no glasses; Ton and Fa wear glasses.
+9. Use the real company logo from `assets/brand/` only. Never upload employee photos to outside services.
+
+## Tools and cost
+10. Pictures: Codex image generation through `tools/gen_assets.py` only. **Never use OpenRouter for pictures, video or animation** (audio only). Never run `tools/video_gen.py`.
+11. Voice: ElevenLabs through `tools/audio_v3.py`. It is billed per character, so re-record only lines that changed (the cache does this).
+12. Never type or print API keys. Keys live in `.env` in the `home` folder.
+13. Keep the approved v3 style: characters do not bounce, dialogue is lively, music stays about 14 dB under the voice, the camera moves. Changing the renderer changes every approved clip, so ask first.
+14. Before delivery, `tools/check_v3.py` must pass. Refresh all four places together: `output/V3`, `output/V3-LINE`, the office share and the web page.
+15. Commit source changes (scripts, staging, art, tools) in the `home` repo before and after a batch of work. Video files are not committed.

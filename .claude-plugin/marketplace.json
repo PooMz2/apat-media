@@ -1,0 +1,14 @@
+{
+  "name": "apat-media",
+  "owner": {
+    "name": "APAT media team"
+  },
+  "plugins": [
+    {
+      "name": "apat-media",
+      "source": "./",
+      "description": "APAT media factory skills: setup, factory entry point, new clip, edit clip, new pose, deliver."
+    }
+  ],
+  "description": "APAT media factory skills for making APAT training clips with Claude Code."
+}
