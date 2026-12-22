@@ -22,7 +22,7 @@ Copy the newest manifest pair as a pattern: `assets/manifest_v3_realize_non.json
 Same prompt, references [character base, Non's new sheet] so arm timing matches. Ton and Fa wear glasses, Non and May do not, May has no cap. Draw one closed-eye drawing per character from frame 3 of their sheet: cut the keyed sheet first with `tools/py tools/slice_sheet.py video/public/assets/char_v3/<who>_<p>_sheet.png assets/raw/char_v3/_blinkref/<who>_<p> 900 704` (before logo and cap recolour) and use its `3.png` as the only reference.
 
 ## 4. Build
-- Add the id to `NEW_POSES` in `tools/build_action.py`; if the face is expressive (open mouth), add it to `MOUTH_SRC` like surprise. Add it to the `Action` type in `video/src/Speaker.tsx`.
+- Add the id to `NEW_POSES` in `tools/build_action.py`; if the face is expressive (open mouth), add it to `MOUTH_SRC` like surprise. Add it to `POSES` in `video/src/poses.ts` (not `Speaker.tsx`, which is brand-locked).
 - Build every level: `non <p> '' '' '-L3=3,-L6=6'`, `ton <p> 6 '' '-L7=7'`, `fa <p> 4`, `may <p>` (each as `tools/py tools/build_action.py ...` from the project root).
 - Read the output for "NO BLINK". A failed blink match is not proof of a bad drawing: try a per-pose limit in `BLINK_LIMIT` (25), then look at the heads.
 - Look at close-ups of every character: talking mouths centred, closed eyes clean, no specks on outlines, cap colour right per level, logo on cap and shirt.

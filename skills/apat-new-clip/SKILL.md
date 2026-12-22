@@ -25,7 +25,7 @@ Ask for anything missing, in one message: the content file (put it in `inputs/<i
 ## 2. Script
 Write `scripts_v3/<id>.json` by `scripts_v3/BRIEF.md`, with the lively tone of `scripts_v3/LIVELY_BRIEF.md` and the ear rules of `scripts_v3/EAR_BRIEF.md`. Every line gets a `mood` from `MOODS` in `tools/tts.py`. Add `"action"` (`surprise`, `realize`, `cheer`, `hips`, `wave`) only where the person asks for that pose; other poses are chosen automatically from the mood and words. Budget about 10 Thai characters per second of running time.
 Register the clip: add `"<id>": "<Name>"` to `assets/clips_v3.json`, and the cast levels to `clips` in `assets/cast_v3.json`.
-Run `tools/py tools/script_review.py` (writes `scripts_v3/REVIEW.md`, all clips) and fix what it reports.
+Run `tools/py tools/script_review.py` (writes `scripts_v3/REVIEW.md`, all clips) and fix what it reports. For a second opinion from another AI maker, `bash tools/review_gpt.sh inputs/<id>/<content> <script as plain text>` compares the script with the content (GPT through Codex, read-only).
 
 **GATE 1:** show the script scene by scene in Thai (heading, who says what), the total characters and estimated minutes. Ask them to check every fact, number, step name and safety warning. Apply corrections and show again until they approve.
 
@@ -33,7 +33,7 @@ Run `tools/py tools/script_review.py` (writes `scripts_v3/REVIEW.md`, all clips)
 - Run `tools/py tools/audio_v3.py <id>` (ElevenLabs; about 3,000 characters per 5 minutes; lines are cached, so re-running only records changed lines). It writes `video/src/v3/timeline_<id>.json`.
 - Run `tools/py tools/stage_v3.py <id>` for a first `video/src/v3/stage_<id>.json`. Set `skins` for any character not at the default level (`non-L3`, `non-L6`, `ton-L7` exist). A level whose art is not built yet: build it first (`tools/build_action.py <who> <pose> <level>` for all 10 poses, plus walk and turn) and look at it.
 - Register in `video/src/Root.tsx`: import `timeline_<id>.json` and `stage_<id>.json` like the others and add the clip to the `V3` array.
-- Fill the staging by `scripts_v3/STAGE_BRIEF.md` (backgrounds, props, points). A prop or background that does not exist yet is drawn with `tools/gen_assets.py` and shown to the person before use.
+- Fill the staging by `scripts_v3/STAGE_BRIEF.md` (backgrounds, props, points). A prop or background that does not exist yet is drawn with `tools/gen_assets.py` and shown to the person before use. A prop can also be a three.js model (`"model3d": "shield"` in place of `"src"`): see the `apat-3d` skill.
 
 ## 4. Sample scene
 Render scene 1 only, from `video/`:

@@ -41,7 +41,11 @@ Run from the project folder; record pass or fail. Never print a key's value.
 No share, no Codex or no ElevenLabs key does not block setup: say which skills are limited (no share: delivery is local only; no Codex: no new art; no key: no new voice, though the 5 approved clips can still be re-rendered from the voice tracks in the kit).
 
 ## 3. Write the rule file
-Fill the template: `{{HOME_DIR}}` the project folder as an absolute path in the form bash uses (for example `/c/Users/<name>/Documents/KAIZEN` on Windows), `{{SHARE_DIR}}` the `APAT_สื่อ` path that worked (or `not connected`), `{{DATE}}` today's local date. Overwrite `~/.claude/rules/apat-media.md`. Never touch `~/.claude/rules/apat-media-local.md` (the person's own workflow from `/apat-media-reflect`).
+Fill the template: `{{HOME_DIR}}` the project folder as an absolute path in the form bash uses (for example `/c/Users/<name>/Documents/KAIZEN` on Windows), `{{SHARE_DIR}}` the `APAT_สื่อ` path that worked (or `not connected`), `{{DATE}}` today's local date, `{{PACK_VERSION}}` the `version` in the pack's `.claude-plugin/plugin.json` (the pack root is one level above this skill's real folder: `readlink -f` it). Overwrite `~/.claude/rules/apat-media.md`. Never touch `~/.claude/rules/apat-media-local.md` (the person's own workflow from `/apat-media-reflect`).
+
+**Codex or Cursor on this machine** (`~/.codex` or `~/.cursor` exists, or the person says they use one): also write the filled rules to `AGENTS.md` in the project folder, followed by the line `Also follow ~/.claude/rules/apat-media-local.md if it exists.` Both tools read a project's `AGENTS.md`; it is in `.gitignore`, so it stays on this machine. Offer `./install.sh --codex` or `--cursor` from the pack so the skills appear there too (`$apat-media-factory` in Codex).
 
 ## 4. Report
+**What's new:** if the old rule file had a `# pack-version:` lower than the new one, or had none, show the `CHANGELOG.md` entries (pack root) newer than it, as 3 to 6 plain Thai lines, before the check table.
+
 A short table of the checks (ผ่าน / ไม่ผ่าน and the fix) and which system this is, then: "ตั้งค่าเสร็จแล้ว เปิด session ใหม่ในโฟลเดอร์โปรเจกต์ แล้วพิมพ์ /apat-media-factory เพื่อเริ่มงาน ถ้าสงสัยอะไร พิมพ์ /apat-media-help". Summarise the usage rules in 5 lines (start from the factory, stop at checkpoints, ask before sending out, a person judges sound, invent no facts) and point to `docs/STYLE.md` for the clip style.

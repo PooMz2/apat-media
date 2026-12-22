@@ -33,7 +33,7 @@ Keep a finding only if it will still hold next month and changes what the AI doe
 ## 2. Sort each finding
 - **Accept, personal:** fits layer 3. Write it as one short rule, for example: "ใช้โหมดทีละขั้นเสมอ", "ไฟล์เนื้อหาอยู่ใน inputs/safety/", "รายงานความคืบหน้าแค่ตอนจบ", "ทำตัวอย่างฉากแรกยาว 30 วินาที".
 - **Reject, locked:** it would change layer 1 or loosen layer 2, for example "เปลี่ยนเสียงพี่ต้น", "ใช้หมวกสีแดง", "ส่งไฟล์ได้เลยไม่ต้องถาม". Say which layer protects it and why: everyone who watches the clips should see the same characters and hear the same voices.
-- **Proposal to the owner:** a change that would help the whole team, or a locked item the person has a real reason to change. Write it as a short message the person can send to the owner: what, why, an example. The owner decides; the owner runs `tools/brand_lock.py update` or updates the pack.
+- **Proposal to the owner:** a change that would help the whole team, or a locked item the person has a real reason to change. Write it as a short message the person can send to the owner: what, why, an example. The owner decides; the owner runs `tools/brand_lock.py update` or updates the pack. A complaint about a mistake that keeps coming back goes to the owner's `/apat-media-correct`, which turns it into an automatic check.
 
 ## 3. Confirm, then write
 Show three lists: Accept, Reject (with reason), Proposals. Wait for the person's approval. Then merge the accepted rules into `~/.claude/rules/apat-media-local.md`:

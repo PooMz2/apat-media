@@ -1,6 +1,7 @@
 # apat-media rules
 # Written by /setup-apat-media. Re-run that command to change it; do not edit by hand.
-# version: 4
+# version: 5
+# pack-version: {{PACK_VERSION}}
 # home: {{HOME_DIR}}
 # share: {{SHARE_DIR}}
 # setup-date: {{DATE}}
@@ -20,6 +21,11 @@ The owner fixed these so every staff member who watches a clip sees the same cha
 - Cap colour by level, the characters' looks (glasses, uniform, cap), personalities and names; all existing character frames and backgrounds.
 - Logo, fonts, music and its level, the renderer's layout, camera and motion, `docs/STYLE.md` and the writing briefs in `scripts_v3/`.
 `tools/brand_lock.py check` (part of `check_v3.py`) fails when any of these changed, and delivery stops. Adding is allowed: a new pose, background, prop, clip or pronunciation. Only the owner runs `tools/brand_lock.py update`.
+
+## Jobs, 3D and second opinions
+- The factory keeps a job log (`tools/joblog.py`, folder `jobs/`): the plan and every decision made for the person with its evidence. "ทำต่อ" continues from it. Commit it with the work.
+- 3D is for objects only, built in code with three.js (`apat-3d`). Characters stay the approved 2D drawings. Add new models; never change an existing one.
+- A script is checked against its content by a fresh Claude reviewer and, when Codex is available, by GPT (`tools/review_gpt.sh`). Only facts the content file confirms are fixed automatically.
 
 ## Personal workflow
 Each person may keep their own workflow preferences in `~/.claude/rules/apat-media-local.md`, written by `/apat-media-reflect` (for example step-by-step mode, report style, where their files live). They apply on top of these rules but never change the brand lock, never remove a hard stop or the delivery confirmation, and never allow inventing facts. Where they seem to, these rules win.

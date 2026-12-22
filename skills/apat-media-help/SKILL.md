@@ -19,8 +19,11 @@ Show this menu, then ask what they want to do:
 | `/apat-new-clip` | new content, new clip |
 | `/apat-edit-clip` | something wrong in a clip, by minute and second |
 | `/apat-new-pose` | a gesture the characters do not have, or one that looks wrong |
+| `/apat-3d` | 3D objects (three.js) in a scene, or a new 3D model; characters stay 2D |
 | `/apat-deliver` | approved clips out to V3, V3-LINE, the office share and the web page |
+| `/apat-media-catchup` | back after a break: what is done, what waits for you, which clips need rendering or sending |
 | `/apat-media-reflect` | adapt the workflow to how you work (personal rules); cannot change voices, cap colours, characters or other locked brand choices |
+| `/apat-media-correct` | owner only: turn a mistake that keeps coming back into an automatic check |
 | `/apat-media-help` | this help |
 
 Also say whether setup has been run on this machine: the rule file exists or not, and its `# version:` against `skills/setup-apat-media/RULES.md`.
@@ -37,7 +40,10 @@ Also say whether setup has been run on this machine: the rule file exists or not
 | Checking and delivery | manual chapter 7, `skills/apat-deliver/SKILL.md` |
 | Fixing an existing clip | manual chapter 8, `skills/apat-edit-clip/SKILL.md` |
 | Something went wrong | manual chapter 10 "ปัญหาที่พบบ่อย", then the table below |
-| Which clips exist | `assets/clips_v3.json`, files in `output/V3/` |
+| Which clips exist, what is waiting | `tools/py tools/status_v3.py`, or `/apat-media-catchup` |
+| 3D objects, which models exist | `skills/apat-3d/SKILL.md` |
+| What changed in a new version | `CHANGELOG.md` of the pack |
+| Using the pack in Codex or Cursor | `README.md` of the pack, section on other AI tools |
 
 ## Common problems
 | Symptom | Answer |
@@ -51,6 +57,9 @@ Also say whether setup has been run on this machine: the rule file exists or not
 | Voice fails | ElevenLabs key missing in `.env` or credit used up; the person adds the key themselves, never in chat |
 | Work stopped halfway (power, closed window) | open a new session in the project folder and type "ทำต่อ": renders and recordings skip finished parts |
 | Still sees the old clip | some destination was not refreshed: `/apat-deliver` refreshes all four |
+| A factory job stopped halfway (window closed, machine off) | `/apat-media-factory ทำต่อ`: the job log in `jobs/` says where it was, and finished steps are skipped |
+| GPT review skipped | Codex is not installed or not signed in: `! codex login`. The Claude review still runs |
+| 3D model looks pale, drifts or spins | see the lessons in `skills/apat-3d/SKILL.md`; preview with `bash tools/preview3d.sh <name>` |
 | Wants to change a voice, cap colour, character or the style | locked by the owner so every clip looks and sounds the same; `/apat-media-reflect` writes a proposal to send to the owner |
 | Wants to change a rule | edit `skills/setup-apat-media/RULES.md` in the pack, raise its `# version:`, commit and push; every machine then reruns `/setup-apat-media` |
 
