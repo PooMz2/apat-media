@@ -6,7 +6,7 @@ description: Make a new APAT v3 training clip (vertical 1080x1920 cartoon with T
 # New APAT v3 clip
 
 ## Before you start
-Read `~/.claude/rules/apat-media.md`. If it is missing, stop and ask the person to run `/setup-apat-media`. Work from the folder on its `home` line (all paths below are relative to it) and follow its rules.
+Read `~/.claude/rules/apat-media.md`. If it is missing, stop and ask the person to run `/setup-apat-media`. Work from the folder on its `home` line (all paths below are relative to it) and follow its rules. Commands are bash (Git Bash on Windows); run the project's Python as `tools/py` so it works on Linux and Windows.
 
 The person typing is a team member, not a programmer. Reply in Thai, use ordinary digits (0-9) only, never Thai numerals. Stop at every **GATE** and wait for their answer; never skip one because the work "looks fine".
 
@@ -25,27 +25,27 @@ Ask for anything missing, in one message: the content file (put it in `inputs/<i
 ## 2. Script
 Write `scripts_v3/<id>.json` by `scripts_v3/BRIEF.md`, with the lively tone of `scripts_v3/LIVELY_BRIEF.md` and the ear rules of `scripts_v3/EAR_BRIEF.md`. Every line gets a `mood` from `MOODS` in `tools/tts.py`. Add `"action"` (`surprise`, `realize`, `cheer`, `hips`, `wave`) only where the person asks for that pose; other poses are chosen automatically from the mood and words. Budget about 10 Thai characters per second of running time.
 Register the clip: add `"<id>": "<Name>"` to `assets/clips_v3.json`, and the cast levels to `clips` in `assets/cast_v3.json`.
-Run `.venv/bin/python tools/script_review.py` (writes `scripts_v3/REVIEW.md`, all clips) and fix what it reports.
+Run `tools/py tools/script_review.py` (writes `scripts_v3/REVIEW.md`, all clips) and fix what it reports.
 
 **GATE 1:** show the script scene by scene in Thai (heading, who says what), the total characters and estimated minutes. Ask them to check every fact, number, step name and safety warning. Apply corrections and show again until they approve.
 
 ## 3. Voice and first staging
-- Run `.venv/bin/python tools/audio_v3.py <id>` (ElevenLabs; about 3,000 characters per 5 minutes; lines are cached, so re-running only records changed lines). It writes `video/src/v3/timeline_<id>.json`.
-- Run `.venv/bin/python tools/stage_v3.py <id>` for a first `video/src/v3/stage_<id>.json`. Set `skins` for any character not at the default level (`non-L3`, `non-L6`, `ton-L7` exist). A level whose art is not built yet: build it first (`tools/build_action.py <who> <pose> <level>` for all 10 poses, plus walk and turn) and look at it.
+- Run `tools/py tools/audio_v3.py <id>` (ElevenLabs; about 3,000 characters per 5 minutes; lines are cached, so re-running only records changed lines). It writes `video/src/v3/timeline_<id>.json`.
+- Run `tools/py tools/stage_v3.py <id>` for a first `video/src/v3/stage_<id>.json`. Set `skins` for any character not at the default level (`non-L3`, `non-L6`, `ton-L7` exist). A level whose art is not built yet: build it first (`tools/build_action.py <who> <pose> <level>` for all 10 poses, plus walk and turn) and look at it.
 - Register in `video/src/Root.tsx`: import `timeline_<id>.json` and `stage_<id>.json` like the others and add the clip to the `V3` array.
 - Fill the staging by `scripts_v3/STAGE_BRIEF.md` (backgrounds, props, points). A prop or background that does not exist yet is drawn with `tools/gen_assets.py` and shown to the person before use.
 
 ## 4. Sample scene
 Render scene 1 only, from `video/`:
 `npx remotion render src/index.ts v3-<id> "../output/ตัวอย่าง-<id>-ฉาก1.mp4" --frames=0-<scene 2 start x 60> --codec=h264 --gl=swangle --log=error < /dev/null`
-Look at stills of it yourself first (frames from the file with the bundled ffmpeg in `video/node_modules/@remotion/compositor-linux-x64-gnu/ffmpeg`).
+Look at stills of it yourself first (take frames from the file with `npx remotion ffmpeg` run inside `video/`).
 
 **GATE 2:** give the file path and ask them to judge voice, music level, motion and camera. You cannot hear audio, so the voice verdict is theirs.
 
 ## 5. Whole clip
 - `tools/render_v3.sh <id>` (skips an up-to-date render; an interrupted run can just be started again). About 1 minute of rendering per minute of clip.
 - `node tools/stills_v3.cjs <scratch dir> <id>`: look at the contact sheet. Nothing may cover a face, the header or the captions.
-- `.venv/bin/python tools/check_v3.py --video --speech <id>`; fix every failure. Copy the render to `output/V3/APAT-<Name>-Story-v3.mp4` so the person can watch it.
+- `tools/py tools/check_v3.py --video --speech <id>`; fix every failure. Copy the render to `output/V3/APAT-<Name>-Story-v3.mp4` so the person can watch it.
 - Commit (`git add` the script, timeline, stage, Root.tsx, registry, new art; not video).
 
 **GATE 3:** ask them to watch the whole clip and list any fix by minute and second. Fixes go through the `apat-edit-clip` skill. Delivery goes through `apat-deliver` and needs their go.

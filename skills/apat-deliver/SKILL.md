@@ -6,7 +6,7 @@ description: Run the final checks on APAT v3 clips and send them to every place 
 # Check and deliver APAT v3 clips
 
 ## Before you start
-Read `~/.claude/rules/apat-media.md`. If it is missing, stop and ask the person to run `/setup-apat-media`. Work from the folder on its `home` line (all paths below are relative to it) and follow its rules.
+Read `~/.claude/rules/apat-media.md`. If it is missing, stop and ask the person to run `/setup-apat-media`. Work from the folder on its `home` line (all paths below are relative to it) and follow its rules. Commands are bash (Git Bash on Windows); run the project's Python as `tools/py` so it works on Linux and Windows.
 
 Reply in Thai, ordinary digits only. Clip ids and names: `assets/clips_v3.json`.
 
@@ -15,7 +15,7 @@ Name the clips and the 4 places, and say that files already there are replaced (
 
 ## 2. Check
 - Make sure each render is current: `tools/render_v3.sh <id...>` (prints "up to date, skipped" when nothing changed).
-- `.venv/bin/python tools/check_v3.py --video <id...>`. Any failure stops the delivery: fix it (see `apat-edit-clip`) or ask.
+- `tools/py tools/check_v3.py --video <id...>`. Any failure stops the delivery: fix it (see `apat-edit-clip`) or ask.
 
 ## 3. Send
 - Office share: if the folder on the rule file's `share` line is missing (or says `not connected`), run `gio mount smb://192.168.0.6/activity < /dev/null` once. Still missing: deliver locally and say the share was not updated.

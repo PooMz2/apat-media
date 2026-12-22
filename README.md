@@ -2,7 +2,7 @@
 
 ชุด skill สำหรับ Claude Code ใช้ทำคลิปอบรมการ์ตูน APAT v3 (วิดีโอแนวตั้ง มีเสียงพากย์ภาษาไทย) ตั้งแต่เขียนบท อัดเสียง จัดฉาก สร้างคลิป แก้คลิป วาดท่าทางตัวละคร จนถึงส่งไฟล์ให้ทีม กฎของทีมและจุดตรวจที่ต้องให้คนตัดสินอยู่ในทุกคำสั่งแล้ว
 
-ใช้ได้เฉพาะบนเครื่องทำคลิปที่มีโฟลเดอร์โปรเจกต์ `KAIZEN` เพราะเครื่องมือ ภาพตัวละคร และเสียงทั้งหมดอยู่ในโฟลเดอร์นั้น
+ใช้ได้ทั้ง **Windows และ Linux** ตัวละคร ฉาก ของประกอบ เพลง ระบบสร้างคลิป และสไตล์คลิป อยู่ในชุดอุปกรณ์ [apat-media-studio](https://github.com/PooMz2/apat-media-studio) (private) ซึ่ง `/setup-apat-media` ดาวน์โหลดและติดตั้งให้เอง คลิปที่ทำจากเครื่องไหนก็ออกมาเป็นสไตล์ v3 ของเราเหมือนกัน
 
 ## คำสั่งในชุด
 
@@ -22,7 +22,7 @@
 
 ## แต่ละคำสั่งใช้ทำอะไร
 
-ช่อง ⏸ คือจุดตรวจ ผู้ช่วยจะหยุดรอให้คุณตอบก่อนทำขั้นต่อไปทุกครั้ง
+เครื่องหมาย ⏸ คือจุดตรวจ ผู้ช่วยจะหยุดรอให้คุณตอบก่อนทำขั้นต่อไปทุกครั้ง
 
 ### `/setup-apat-media` ตั้งค่าเครื่อง
 
@@ -135,17 +135,41 @@
 
 ## ติดตั้ง
 
-ทำครั้งเดียวต่อเครื่อง:
+ทำครั้งเดียวต่อเครื่อง บัญชี GitHub ของคนที่ติดตั้งต้องได้รับเชิญเข้า repo ทั้ง 2 ตัวก่อน (apat-media และ apat-media-studio) เพราะเป็น private
+
+**Linux** (เปิด Terminal)
 
 ```bash
 git clone https://github.com/PooMz2/apat-media.git ~/Documents/apat-media
 cd ~/Documents/apat-media && ./install.sh
 ```
 
-จากนั้นเปิด Claude Code ใหม่ในโฟลเดอร์ KAIZEN แล้วพิมพ์ `/setup-apat-media`
+**Windows** (ต้องมี [Git for Windows](https://git-scm.com/download/win) ซึ่ง Claude Code ใช้อยู่แล้ว เปิด PowerShell)
 
-- **อัปเดตชุดคำสั่ง:** `cd ~/Documents/apat-media && git pull` แล้วพิมพ์ `/setup-apat-media` อีกครั้ง
-- **ลบออก:** `./install.sh --uninstall` แล้วลบไฟล์ `~/.claude/rules/apat-media.md`
+```powershell
+git clone https://github.com/PooMz2/apat-media.git "$env:USERPROFILE\Documents\apat-media"
+cd "$env:USERPROFILE\Documents\apat-media"
+powershell -ExecutionPolicy Bypass -File install.ps1
+```
+
+จากนั้นเปิด Claude Code แล้วพิมพ์ `/setup-apat-media` setup จะทำตามขั้นตอนนี้ โดยถามคุณก่อนติดตั้งทุกอย่าง
+1. ดาวน์โหลดชุดอุปกรณ์ไปไว้ที่ `Documents/KAIZEN` (ราว 600 MB)
+2. ติดตั้ง Python กับระบบสร้างคลิป
+3. ตรวจ Codex, รหัส ElevenLabs และโฟลเดอร์แชร์
+4. ติดตั้งกฎของทีม
+
+เมื่อเสร็จแล้ว ให้เปิด session ใหม่ในโฟลเดอร์ `Documents/KAIZEN` แล้วพิมพ์ `/apat-media-factory`
+
+**สิ่งที่ต้องติดตั้งเอง ถ้า setup แจ้งว่ายังไม่มี**
+- Python 3.11 ขึ้นไป (บน Windows ให้ติ๊ก "Add to PATH")
+- Node.js 20 ขึ้นไป
+- Google Chrome
+- Codex CLI แล้วล็อกอินด้วยบัญชี ChatGPT
+- รหัส ElevenLabs ที่ต้องใส่ในไฟล์ `.env` ด้วยตัวเอง
+
+**อัปเดตและลบ**
+- **อัปเดตชุดคำสั่ง:** รัน `git pull` ในโฟลเดอร์ apat-media แล้วพิมพ์ `/setup-apat-media` อีกครั้ง setup จะถามด้วยว่าจะอัปเดตชุดอุปกรณ์ไหม
+- **ลบออก:** Linux ใช้ `./install.sh --uninstall` ส่วน Windows ใช้ `install.ps1 -Uninstall` แล้วลบไฟล์ `.claude/rules/apat-media.md` ในโฟลเดอร์ผู้ใช้
 
 ถ้าจะติดตั้งเป็น plugin แทน ให้พิมพ์ `/plugin marketplace add PooMz2/apat-media` แล้วตามด้วย `/plugin install apat-media@apat-media` แบบนี้ทุกคำสั่งจะมีคำว่า `apat-media:` นำหน้า เช่น `/apat-media:setup-apat-media`
 
@@ -164,9 +188,21 @@ cd ~/Documents/apat-media && ./install.sh
 9. วาดภาพด้วย Codex เท่านั้น ห้ามใช้ OpenRouter ทำภาพหรือวิดีโอ
 10. ห้ามพิมพ์รหัส key ลงในแชต และ commit งานทุกครั้งที่เสร็จ
 
+## ชุดอุปกรณ์ apat-media-studio มีอะไร
+
+- **ตัวละคร 4 คน:** มีครบ 11 ท่า พร้อมปากขยับ กะพริบตา เดิน หันตัว และสีหมวกทุกระดับที่ใช้อยู่
+- **ฉากหลัง ของประกอบ และโลโก้:** ฉากหลังวาดในสไตล์เดียวกัน และใช้โลโก้บริษัทของจริง
+- **เพลงและฟอนต์:** เพลงประกอบ และฟอนต์ Kanit
+- **ระบบสร้างคลิปและเครื่องมือ:** ระบบสร้างคลิปที่ตั้งค่าตามสไตล์ v3 แล้ว ทั้งกล้อง การขยับ และความดังเพลง รวมถึงเครื่องมือทำเสียง วาดท่า ตรวจงาน และส่งไฟล์
+- **บทตัวอย่างและเสียงพากย์:** บทของคลิป 5 เรื่องที่อนุมัติแล้ว พร้อมเสียงพากย์ จึงสร้างคลิปเดิมซ้ำได้โดยไม่เสียค่าเสียง
+- **สไตล์และคู่มือ:** `docs/STYLE.md` สรุปสไตล์คลิปทั้งหมด และมีคู่มือ PDF
+
+ชุดอุปกรณ์ส่งออกมาจากเครื่องทำคลิปหลัก ถ้าเครื่องอื่นวาดท่าใหม่หรือทำเรื่องใหม่ ให้ commit แล้วแจ้งเจ้าของเครื่องหลัก เพื่อให้ไฟล์ทุกเครื่องตรงกัน
+
 ## สิ่งที่เครื่องต้องมี
 
-- โฟลเดอร์โปรเจกต์ KAIZEN ที่มี `.venv` และ `video/node_modules`
+- Windows 10/11 หรือ Linux
+- ชุดอุปกรณ์ apat-media-studio (setup ดาวน์โหลดให้)
 - Codex ที่ล็อกอินด้วยบัญชี ChatGPT (ใช้วาดภาพ)
 - รหัส ElevenLabs ในไฟล์ `.env` (ใช้ทำเสียงพากย์)
 - Google Chrome (ใช้ทำคู่มือ PDF)

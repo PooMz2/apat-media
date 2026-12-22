@@ -6,7 +6,7 @@ description: Fix something in an existing APAT v3 clip, located by minute and se
 # Fix an existing APAT v3 clip
 
 ## Before you start
-Read `~/.claude/rules/apat-media.md`. If it is missing, stop and ask the person to run `/setup-apat-media`. Work from the folder on its `home` line (all paths below are relative to it) and follow its rules.
+Read `~/.claude/rules/apat-media.md`. If it is missing, stop and ask the person to run `/setup-apat-media`. Work from the folder on its `home` line (all paths below are relative to it) and follow its rules. Commands are bash (Git Bash on Windows); run the project's Python as `tools/py` so it works on Linux and Windows.
 
 Reply in Thai, ordinary digits only. Clip ids and file names are in `assets/clips_v3.json`. Hard rules of `apat-new-clip` apply (no OpenRouter pictures, pronunciation file, cap by level, invent no facts).
 
@@ -28,7 +28,7 @@ After re-recording, later lines move in time. Check that prop `at` times in late
 
 ## 3. Rebuild and check
 - `tools/render_v3.sh <id>`, then copy `video/out/v3-<id>.mp4` to `output/V3/APAT-<Name>-Story-v3.mp4`.
-- Look at a still at every changed spot. Run `.venv/bin/python tools/check_v3.py --video <id>` (add `--speech` after a pronunciation change).
+- Look at a still at every changed spot. Run `tools/py tools/check_v3.py --video <id>` (add `--speech` after a pronunciation change).
 - Commit the changed source files.
 
 **GATE:** tell the person exactly which seconds changed and ask them to watch those parts. Send out only through `apat-deliver`, with their go.

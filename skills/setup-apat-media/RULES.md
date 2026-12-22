@@ -1,6 +1,6 @@
 # apat-media rules
 # Written by /setup-apat-media. Re-run that command to change it; do not edit by hand.
-# version: 1
+# version: 2
 # home: {{HOME_DIR}}
 # share: {{SHARE_DIR}}
 # setup-date: {{DATE}}
@@ -26,4 +26,5 @@ These rules apply whenever the work is APAT media: training clips, character art
 12. Never type or print API keys. Keys live in `.env` in the `home` folder.
 13. Keep the approved v3 style: characters do not bounce, dialogue is lively, music stays about 14 dB under the voice, the camera moves. Changing the renderer changes every approved clip, so ask first.
 14. Before delivery, `tools/check_v3.py` must pass. Refresh all four places together: `output/V3`, `output/V3-LINE`, the office share and the web page.
-15. Commit source changes (scripts, staging, art, tools) in the `home` repo before and after a batch of work. Video files are not committed.
+15. Commands are bash (Git Bash on Windows). Run the project's Python as `tools/py`, which works on Linux and Windows. The clip style is described in `docs/STYLE.md`: a new clip follows it.
+16. Commit source changes (scripts, staging, art, tools) in the `home` repo before and after a batch of work. Video files are not committed.
