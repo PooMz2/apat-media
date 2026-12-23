@@ -61,7 +61,7 @@ Load each planned skill with the Skill tool and do its steps in order. At every 
 
 `tools/py tools/script_review.py` must report no errors. |
 | new-clip 2: sample scene | Stills of scene 1 (start, middle, end) checked against `docs/STYLE.md`: no bounce, faces clear of props, header and captions, right cap colours. `tools/py tools/check_v3.py --speech <id>` passes, which checks that the names are spoken correctly by transcribing them. |
-| new-clip 3: whole clip | The contact sheet from `node tools/stills_v3.cjs` has no overlap or wrong prop in any scene, and `tools/py tools/check_v3.py --video --speech <id>` passes. |
+| new-clip 3: whole clip | The contact sheet from `node tools/stills_v3.cjs` has no overlap or wrong prop in any scene, the clip is within the agreed length, every example picture is visible for its whole line, talking mouths look right in a full-size zoom, and `tools/py tools/check_v3.py --video --speech <id>` passes (it includes the mouth check). |
 | edit-clip: confirm the spot | Write down the scene, line and old/new text you matched to each reported minute. If a minute matches no line, or matches more than one, stop and ask (hard stop: a fact only the team has). |
 | edit-clip: changed seconds | A still at every changed second, and `check_v3.py --video` passes. |
 | new-pose: pick the look | Choose the option that best fits the request and `docs/STYLE.md`, and note the choice. |

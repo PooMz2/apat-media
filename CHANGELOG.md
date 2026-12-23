@@ -2,6 +2,14 @@
 
 Newest first. `/setup-apat-media` shows the entries newer than the version a machine last set up with.
 
+## 1.3.0 (2026-12-23)
+Lessons from the New Year safe-trip clip.
+- **Costumes and hats:** `/apat-new-pose` dresses the cast in a hat or costume as a new skin that the artist draws into every pose (`tools/hat_redraw.py`). Laying a hat over the frames in code looked pasted on and is no longer used.
+- **Mouth check:** `check_v3.py` now fails when a talking frame has a logo inside the mouth or a mouth off its place. Hat skins find the mouth from the face; the think pose mixes only its thinking mouths.
+- **Tighter, livelier scripts:** one idea per line, no repeated lines, a length check against the agreed length, each character's voice kept on 2-3 neighbouring moods, and 2-3 example situations with a big picture in clips that teach rules.
+- **Staging tips:** example picture scenes, keeping the wide shot while a prop is on screen, lines spoken together (`with_prev`), and per-clip music and effects.
+- **LINE copy in Full HD** (1080x1920).
+
 ## 1.2.0 (2026-12-22)
 - **New characters:** `/apat-new-character` adds a person to the cast in the approved style: all 10 poses, walk and turn, cap colour by level, blinks, and a voice the team picks by listening (`tools/find_voice.py`). Non, Ton, Fa, May and the narrator stay locked.
 - **New backgrounds:** `/apat-new-background` paints a new location and previews it with the cast standing in it (`tools/preview_bg.sh`).

@@ -18,7 +18,9 @@ For each reported time, read `video/src/v3/timeline_<id>.json` and find the scen
 |---|---|---|
 | Wrong words, facts, a line to add or drop | the line in `scripts_v3/<id>.json` (keep 90 characters max) | `tools/audio_v3.py <id>` re-records only changed lines |
 | A word said wrongly | `assets/pronounce.json` (spoken form; screen text stays) | `tools/audio_v3.py <id>`; ask the person to listen, you cannot hear |
-| Voice tone of one line | that line's `mood` | `tools/audio_v3.py <id>` |
+| Voice tone of one line, or a character who sounds like someone else mid-clip | that line's `mood`; keep each character on 2-3 neighbouring moods (Non: excited, curious, cheerful) | `tools/audio_v3.py <id>` |
+| "Too long", "ยืดเยื้อ" | shorten every line to one idea, drop repeated lines, merge narrator lines; keep every fact | `tools/audio_v3.py <id>`, then re-time props |
+| Mouth looks wrong | zoom on the talking frames of that pose; see `apat-new-pose` step 4 (`MOUTH_SRC`, hat skins) | rebuild the skin, `check_v3.py` |
 | Pose of one line | add `"action"` to the line (any of the 10 poses) | `tools/audio_v3.py <id>` (no new recording) |
 | Prop, points, background, who stands in a scene | `video/src/v3/stage_<id>.json` by `scripts_v3/STAGE_BRIEF.md` | look at a still of the scene |
 | Cap colour / level | `assets/cast_v3.json` and `skins` in the stage file | build the level's art if missing |

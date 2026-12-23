@@ -19,7 +19,7 @@ Name the clips and the 4 places, and say that files already there are replaced (
 
 ## 3. Send
 - Office share: if the folder on the rule file's `share` line is missing (or says `not connected`), run `gio mount smb://192.168.0.6/activity < /dev/null` once. Still missing: deliver locally and say the share was not updated.
-- `tools/deliver_v3.sh <id...>`: copies the full file to `output/V3`, makes the LINE copy (720x1280) in `output/V3-LINE` and the web copy in `output/web_v3`, and copies both to the share with a hash check. Every clip must print "share copy ok" twice.
+- `tools/deliver_v3.sh <id...>`: copies the full file to `output/V3`, makes the LINE copy (Full HD 1080x1920, about 45 MB for 2.5 minutes) in `output/V3-LINE` and the web copy in `output/web_v3`, and copies both to the share with a hash check. Every clip must print "share copy ok" twice.
 - Web page: the artifact "APAT คลิปอบรม v3" (slug `b6b984b1-11a9-4333-87fe-a8f387d14b2f`). Republish the changed `output/web_v3/<id>.mp4` files with the artifacts tools, at most 64 MiB per call, then open it to see the new version. If the tools refuse (signed in under another organisation), say so plainly: the page is then behind the files.
 
 ## 4. Report

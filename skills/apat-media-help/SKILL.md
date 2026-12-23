@@ -18,7 +18,7 @@ Show this menu, then ask what they want to do:
 | `/apat-media-factory` | start of every work session. One request and it runs the whole job automatically, asking only for missing facts, extra cost, and before anything is sent out. Add "ทีละขั้น" to approve each stage |
 | `/apat-new-clip` | new content, new clip |
 | `/apat-edit-clip` | something wrong in a clip, by minute and second |
-| `/apat-new-pose` | a gesture the characters do not have, or one that looks wrong |
+| `/apat-new-pose` | a gesture the characters do not have, one that looks wrong, or a costume or hat for a clip (e.g. Santa hats), drawn into every pose |
 | `/apat-new-character` | a new person in the cast (all poses, walk, voice); the existing four stay as they are |
 | `/apat-new-background` | a new location, checked with the cast standing in it |
 | `/apat-3d` | 3D objects (three.js) in a scene, or a new 3D model; characters stay 2D |
