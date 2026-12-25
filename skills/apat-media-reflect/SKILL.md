@@ -13,7 +13,7 @@ Everyone starts with everything the owner set up: the skills, the rules, the aut
 ## Three layers
 | Layer | Where | Who changes it |
 |---|---|---|
-| **Brand lock**: voices, cap colours by level, character art and personalities, backgrounds, logo, fonts, music and its level, camera and motion, `docs/STYLE.md`, writing briefs, how APAT and Kaizen are spoken | `assets/brand_lock.json` in the project; `tools/brand_lock.py check` runs before every delivery | Owner only |
+| **Brand lock**: voices, cap colours by level, character art and personalities, backgrounds, logo, fonts, the main theme music and its level (music for one clip is the team's choice), camera and motion, `docs/STYLE.md`, writing briefs, how APAT and Kaizen are spoken | `assets/brand_lock.json` in the project; `tools/brand_lock.py check` runs before every delivery | Owner only |
 | **Team rules**: auto mode, hard stops, invent no facts, ask before anything leaves the machine, a person judges sound, no OpenRouter pictures | `~/.claude/rules/apat-media.md` (from `/setup-apat-media`) | Owner, through the apat-media pack |
 | **Personal workflow**: everything else | `~/.claude/rules/apat-media-local.md` | This person, through this skill |
 

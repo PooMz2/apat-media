@@ -2,6 +2,12 @@
 
 Newest first. `/setup-apat-media` shows the entries newer than the version a machine last set up with.
 
+## 1.4.0 (2026-12-25)
+- **Music for one clip:** the team may pick its own music for a single clip: 2-3 options from `tools/music.py` (instrumental, never a commercial song), saved as a new `music_<name>.mp3` and named in that clip's stage file. A person listens and picks. The main theme and the music level stay locked.
+- **Public repos:** the pack and the studio kit are public; installing needs no invitation.
+- **README:** usage flow diagrams and a which-command table.
+- Rules version 6: run `/setup-apat-media` again.
+
 ## 1.3.0 (2026-12-23)
 Lessons from the New Year safe-trip clip.
 - **Costumes and hats:** `/apat-new-pose` dresses the cast in a hat or costume as a new skin that the artist draws into every pose (`tools/hat_redraw.py`). Laying a hat over the frames in code looked pasted on and is no longer used.

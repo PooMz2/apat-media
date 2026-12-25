@@ -1,6 +1,6 @@
 # apat-media rules
 # Written by /setup-apat-media. Re-run that command to change it; do not edit by hand.
-# version: 5
+# version: 6
 # pack-version: {{PACK_VERSION}}
 # home: {{HOME_DIR}}
 # share: {{SHARE_DIR}}
@@ -19,8 +19,14 @@ These rules apply whenever the work is APAT media: training clips, character art
 The owner fixed these so every staff member who watches a clip sees the same characters and hears the same voices. Use them exactly as they are; never change, swap or "improve" them, even when a team member asks. Point the person to the owner instead (`/apat-media-reflect` writes the proposal).
 - Character voices (`assets/voices.json`), the voice model and settings, and how APAT, Kaizen and Smart Growth are spoken.
 - Cap colour by level, the characters' looks (glasses, uniform, cap), personalities and names; all existing character frames and backgrounds.
-- Logo, fonts, music and its level, the renderer's layout, camera and motion, `docs/STYLE.md` and the writing briefs in `scripts_v3/`.
-`tools/brand_lock.py check` (part of `check_v3.py`) fails when any of these changed, and delivery stops. Adding is allowed: a new character (`/apat-new-character`), background (`/apat-new-background`), pose, 3D model, prop, clip or pronunciation, as long as the existing ones stay untouched. Only the owner runs `tools/brand_lock.py update`.
+- Logo, fonts, the main theme music (`audio_v3/music/theme_b.mp3`, `video/public/audio/v3/music.mp3`) and the music level, the renderer's layout, camera and motion, `docs/STYLE.md` and the writing briefs in `scripts_v3/`.
+`tools/brand_lock.py check` (part of `check_v3.py`) fails when any of these changed, and delivery stops. Adding is allowed: a new character (`/apat-new-character`), background (`/apat-new-background`), pose, 3D model, prop, clip, pronunciation or music for one clip, as long as the existing ones stay untouched. Only the owner runs `tools/brand_lock.py update`.
+
+## Music for one clip
+The team may choose its own music for a single clip; the main theme stays locked for every other clip.
+- Make 2 or 3 options with `tools/py tools/music.py <name> "<prompt>"` (OpenRouter music, audio only), instrumental, no vocals, even level, loopable. Or use a file the company holds the rights to. Never a commercial song or a track downloaded from the internet: the studio kit is public.
+- Save it as a new file `video/public/audio/v3/music_<name>.mp3` (never over `music.mp3`) and set `"music": "audio/v3/music_<name>.mp3"` in that clip's stage file.
+- A person listens and picks the track, and checks that it sits quietly under the voice. The music level in the renderer stays as it is.
 
 ## Jobs, 3D and second opinions
 - The factory keeps a job log (`tools/joblog.py`, folder `jobs/`): the plan and every decision made for the person with its evidence. "ทำต่อ" continues from it. Commit it with the work.

@@ -31,6 +31,7 @@ A new request while a job is unfinished: ask once whether to continue the old jo
 2. **Plan:** turn the request into a plan of 3 to 7 lines. Name the skill or skills (`apat-new-clip`, `apat-edit-clip`, `apat-new-pose`, `apat-new-character`, `apat-new-background`, `apat-3d`, `apat-deliver`), the outputs, an estimate of time, and the cost:
    - ElevenLabs: about 3,000 characters per 5 minutes of new voice.
    - Codex: number of new pictures.
+   - Music for one clip: 2-3 options from `tools/music.py`, about 0.1 USD each.
    - New character: about 25 Codex pictures and 1 to 2 hours. New background: 2 pictures.
 3. **Missing facts:** collect everything the job needs from the team in **one** message, then continue:
    - content file

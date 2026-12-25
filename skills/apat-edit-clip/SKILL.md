@@ -24,7 +24,8 @@ For each reported time, read `video/src/v3/timeline_<id>.json` and find the scen
 | Pose of one line | add `"action"` to the line (any of the 10 poses) | `tools/audio_v3.py <id>` (no new recording) |
 | Prop, points, background, who stands in a scene | `video/src/v3/stage_<id>.json` by `scripts_v3/STAGE_BRIEF.md` | look at a still of the scene |
 | Cap colour / level | `assets/cast_v3.json` and `skins` in the stage file | build the level's art if missing |
-| Music level, motion style for all clips | ask first: it changes every approved clip | |
+| Music of this clip only | 2-3 options from `tools/py tools/music.py <name> "<prompt>"` (instrumental, never a commercial song), the picked one as `video/public/audio/v3/music_<name>.mp3`, and `"music"` in `stage_<id>.json`; never overwrite `music.mp3` | the person listens and picks; render the clip |
+| Music level, main theme, motion style for all clips | ask first: it changes every approved clip (owner) | |
 
 After re-recording, later lines move in time. Check that prop `at` times in later scenes of the same clip still match their lines (they count from the scene start, so usually only the edited scene needs a look).
 

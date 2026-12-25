@@ -63,6 +63,8 @@ Also say whether setup has been run on this machine: the rule file exists or not
 | A factory job stopped halfway (window closed, machine off) | `/apat-media-factory ทำต่อ`: the job log in `jobs/` says where it was, and finished steps are skipped |
 | GPT review skipped | Codex is not installed or not signed in: `! codex login`. The Claude review still runs |
 | 3D model looks pale, drifts or spins | see the lessons in `skills/apat-3d/SKILL.md`; preview with `bash tools/preview3d.sh <name>` |
+| Wants other music for one clip | allowed: `/apat-media-factory เปลี่ยนเพลงคลิป <ชื่อ> เป็นแนว <...>` makes 2-3 options as new files; a person listens and picks. The main theme stays |
+| `locked file missing` or `changed` for `theme_b.mp3` / `music.mp3` | the main theme was removed or replaced on this machine: in the project folder run `git pull` and `git checkout -- audio_v3/music/theme_b.mp3 video/public/audio/v3/music.mp3` to get the original back. Never put another song in its place |
 | Wants to change a voice, cap colour, character or the style | locked by the owner so every clip looks and sounds the same; `/apat-media-reflect` writes a proposal to send to the owner |
 | Wants to change a rule | edit `skills/setup-apat-media/RULES.md` in the pack, raise its `# version:`, commit and push; every machine then reruns `/setup-apat-media` |
 
