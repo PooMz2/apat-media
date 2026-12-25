@@ -9,14 +9,14 @@ Reply in Thai, ordinary digits only. Re-running is safe: every step skips what i
 
 - Rule file: `~/.claude/rules/apat-media.md` (on Windows `~` is `%USERPROFILE%`). Claude Code loads every file in `~/.claude/rules/` into each new session.
 - Template: `RULES.md` next to this file.
-- Studio kit: private repo https://github.com/PooMz2/apat-media-studio with the characters, backgrounds, props, music, clip engine, tools, example scripts and `docs/STYLE.md`, so clips come out in the approved v3 style.
+- Studio kit: public repo https://github.com/PooMz2/apat-media-studio with the characters, backgrounds, props, music, clip engine, tools, example scripts and `docs/STYLE.md`, so clips come out in the approved v3 style.
 
 ## 0. Which system
 Run `uname -s`: `Linux` is Linux; `MINGW64_NT-...` or `MSYS_NT-...` is Windows (Claude Code on Windows runs commands in Git Bash, so the same bash commands work). Note it; the table below says where the two differ.
 
 ## 1. Find or get the project folder
 The `home` line of an existing rule file, else `~/Documents/KAIZEN`. It must contain `video/src/v3/StoryV3.tsx`, `tools/check_v3.py` and `assets/clips_v3.json`. If not there, ask where it is.
-No project folder on this machine: offer to download the studio kit (about 600 MB) with `git clone https://github.com/PooMz2/apat-media-studio.git ~/Documents/KAIZEN`. If it is refused, the person's GitHub account has not been invited to the private repo yet: ask them to get an invitation from the repo owner, then run setup again.
+No project folder on this machine: offer to download the studio kit (about 1 GB) with `git clone https://github.com/PooMz2/apat-media-studio.git ~/Documents/KAIZEN`. The repo is public, so no GitHub account is needed. If the download fails, check the internet connection and run setup again.
 Already a studio clone (its `origin` is apat-media-studio): offer `git pull` so art and engine are current.
 
 ## 2. Check and install

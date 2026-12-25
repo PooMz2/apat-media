@@ -54,7 +54,7 @@ Also say whether setup has been run on this machine: the rule file exists or not
 | A command is not found | the pack is not installed on this machine: in the pack folder run `./install.sh` (Linux) or `powershell -ExecutionPolicy Bypass -File install.ps1` (Windows), then open a new session |
 | "ยังไม่ได้ตั้งค่า" from a command | run `/setup-apat-media`, then open a new session |
 | Office share missing | Linux: setup and deliver try `gio mount smb://192.168.0.6/activity` once. Windows: open `\\192.168.0.6\activity` in Explorer once and sign in. Otherwise be on the office network; delivery then keeps local copies only |
-| No project folder, or a new machine | `/setup-apat-media` downloads the studio kit (PooMz2/apat-media-studio, private: the GitHub account must be invited) and installs Python and the clip engine |
+| No project folder, or a new machine | `/setup-apat-media` downloads the studio kit (PooMz2/apat-media-studio, public: no invitation needed) and installs Python and the clip engine |
 | What the clip style is | `docs/STYLE.md` in the project folder |
 | No new pictures | Codex quota used up for now (about 150 pictures) or not signed in: `! codex login`; wait and say "ทำต่อ" |
 | Voice fails | ElevenLabs key missing in `.env` or credit used up; the person adds the key themselves, never in chat |
